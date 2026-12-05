@@ -40,7 +40,7 @@ Foundry Project aif-proj11-demo-mailsender-dev-eastus2
 Container registry --crgdocanalyzerdeveastus2
 Container Apps--cae-docanalyzer-dev-eastus2
 
-
+--Note : there are two seperate containers are for the UI and Backend to build and deploy them seperately--
 ----------Checking Docker status----
 in windows terminal 
 
@@ -49,6 +49,19 @@ docker info
 
 az login --tenant 7fbd3213-ea13-47f1-9468-4170d933063f
 az account show --output table
+
+---Build command for the UI------
+$RESOURCE_GROUP = "rg-demo-mailsender-dev-eastus2"
+$ACR_NAME = "crgdocanalyzerdeveastus2"
+$CONTAINER_APP_NAME = "cae-docanalyzer-dev-eastus2"
+$IMAGE_TAG = Get-Date -Format "yyyyMMddHHmmss"
+$IMAGE = "$ACR_NAME.azurecr.io/redagent:$IMAGE_TAG"
+
+-------------------------Build and deploy the UI -------------
+-- My UI URL---
+https://cae-docanalyzer-ui-dev-eastus2.whitesand-2325542c.eastus2.azurecontainerapps.io/](https://cae-docanalyzer-ui-dev-eastus2.whitesand-2325542c.eastus2.azurecontainerapps.io/
+--just run below powershell script 
+.\deploy-ui.ps1
 
 ---------------build command for the Fast API -------------Power Shell Command 
 

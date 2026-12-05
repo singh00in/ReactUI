@@ -46,7 +46,7 @@ export default function App() {
 
   return (
     <div style={{ maxWidth: 640, margin: "40px auto", fontFamily: "sans-serif" }}>
-      <h2>Agent Chat</h2>
+      <h2>Yash Agent</h2>
 
       <div
         style={{
