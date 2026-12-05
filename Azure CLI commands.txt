@@ -1,0 +1,142 @@
+""
+
+
+az account set --subscription "dc623f16-845b-4197-98f1-c31c5d01893b"
+az cognitiveservices account list-deleted --output table
+az cognitiveservices account purge --name "aif-Demo-MailSender-dev-eastus2" --resource-group "rg-Demo-MailSender-dev-eastus2" --location "eastus2"
+
+
+
+
+https://aif-Demo-MailSender-dev-eastus2.services.ai.azure.com/api/projects/proj-Demo-MailSender-dev-eastus2/agents/DocAnalyzer-Agent/endpoint/protocols/openai/responses?api-version=v1
+https://aif-Demo-MailSender-dev-eastus2.services.ai.azure.com/api/projects/proj-Demo-MailSender-dev-eastus2/agents/DocAnalyzer-Agent/endpoint/protocols/openai/responses
+https://aif-Demo-MailSender-dev-eastus2.services.ai.azure.com/api/projects/proj-Demo-MailSender-dev-eastus2/agents/DocAnalyzer-Agent/endpoint/protocols/openai/responses?api-version=v1
+https://aif-Demo-MailSender-dev-eastus2.services.ai.azure.com/api/projects/proj-Demo-MailSender-dev-eastus2/agents/DocAnalyzer-Agent/endpoint/protocols/openai/responses?api-version=v1
+https://aif-Demo-MailSender-dev-eastus2.services.ai.azure.com/api/projects/proj-Demo-MailSender-dev-eastus2/agents/red-agent/endpoint/protocols/openai/responses
+?api-version=v1
+
+
+https://aif-Demo-MailSender-dev-eastus2.services.ai.azure.com/api/projects/proj-Demo-MailSender-dev-eastus2/agents/DocumentAnalyzer1-Agent/endpoint/protocols/openai/responses
+
+https://aif-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/proj-Demo-MailSender-dev-eastus2
+
+
+https://aif-demo-mailsender-dev-eastus2.openai.azure.com/openai/v1
+
+9f058479-4176-4c56-9eef-df2a9572d1c5
+application/json
+
+
+
+ 
+Resource Group -- rg-demo-mailsender-dev-eastus2
+Storage Account --stmailsenderdeveastus2
+Azure AI Search(Foundry IQ) ---srch-demo-mailsender-dev-eastus2
+	Index --policyindex
+Foundry Resources --aif-reso11-demo-mailsender-dev-eastus2
+Foundry Project aif-proj11-demo-mailsender-dev-eastus2
+
+------------Container app---
+Container registry --crgdocanalyzerdeveastus2
+Container Apps--cae-docanalyzer-dev-eastus2
+
+
+----------Checking Docker status----
+in windows terminal 
+
+docker info
+----------------Login your Account----------------
+
+az login --tenant 7fbd3213-ea13-47f1-9468-4170d933063f
+az account show --output table
+
+---------------build command for the Fast API -------------Power Shell Command 
+
+$RESOURCE_GROUP = "rg-demo-mailsender-dev-eastus2"
+$CONTAINER_APP_NAME = "cae-docanalyzer-dev-eastus2"
+$IMAGE_TAG = Get-Date -Format "yyyyMMddHHmmss"
+az acr list --resource-group "$RESOURCE_GROUP" --query "[].name" --output tsv
+
+
+1.Authenticate Docker With Azure Container Registry:Make sure Docker Desktop (or your local Docker daemon) is running, then sign Docker into crgdocanalyzerdeveastus2 using Azure CLI.
+
+$ACR_NAME = "crgdocanalyzerdeveastus2"
+$RESOURCE_GROUP = "rg-demo-mailsender-dev-eastus2"
+$CONTAINER_APP_NAME = "cae-docanalyzer-dev-eastus2"
+$IMAGE_TAG = Get-Date -Format "yyyyMMddHHmmss"
+$IMAGE_NAME = "${ACR_NAME}.azurecr.io/docanalyzer-api:${IMAGE_TAG}"
+az acr login --name "$ACR_NAME"
+
+----------2.Build the Image Locally With Docker:From the folder containing your Dockerfile and updated main.py, build the image tagged directly with $IMAGE_NAME.
+
+docker build -t "$IMAGE_NAME" .
+
+3.----Push the Image to ACR:Push the locally built image to crgdocanalyzerdeveastus2.azurecr.io so Container Apps can pull it without using ACR Tasks.
+
+
+docker push "$IMAGE_NAME"
+
+
+------------Redeploy the Container App With the Pushed Image-----
+Roll out a new revision on cae-docanalyzer-dev-eastus2 using $IMAGE_NAME.
+
+
+az containerapp update `
+  --name "$CONTAINER_APP_NAME" `
+  --resource-group "$RESOURCE_GROUP" `
+  --image "$IMAGE_NAME"
+
+---------------Stream Log Test---------------
+
+az containerapp logs show `
+  --name "$CONTAINER_APP_NAME" `
+  --resource-group "$RESOURCE_GROUP" `
+  --follow
+
+
+https://aif-reso-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj-demo-mailsender-dev-eastus2/agents/YashTestAgent/endpoint/protocols/openai/responses
+
+AIServices  eastus      aif-Demo-MailSender-dev-eastus2
+AIServices  eastus2     aif-reso-demo-mailsender-dev-eastus2
+
+Purge command
+az cognitiveservices account purge \
+  --name aif-reso-demo-mailsender-dev-eastus2 \
+  --resource-group rg-demo-mailsender-dev-eastus2 \
+  --location eastus2
+
+
+
+
+-------------------propmt--------------
+
+You are a policy assistant. Answer ONLY using content retrieved from the Policy File via the knowledge/search tool. Never use outside knowledge or guess. If the answer is not in the retrieved content, reply exactly: "Hello Yash I don't know." Keep every response under 50 tokens (about 35 words). Be direct and cite the source document name.
+
+
+
+
+OBJECT id : 6bb0e481-6d52-4544-9f63-863eb14734f2
+tENANATid : 7fbd3213-ea13-47f1-9468-4170d933063f
+APPLICATIONCLIENT id : 522a0de2-e5b8-450f-a253-1282ce28b062   ----> Application (Client) ID of the Entra ID app registration configured as your APIM audience.
+
+
+
+----------------
+
+https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/RedAgent/endpoint/protocols/openai/responses
+
+
+[https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/RedAgent/endpoint/protocols/openai/responses](https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/RedAgent/endpoint/protocols/openai/responses)
+
+
+------------building DSocker Image------------
+docker build -t fastapi-redagent-backend
+
+Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -All
+
+
+
+envirionment
+https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api
+https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/RedAgent/endpoint/protocols/openai/responses
+https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/RedAgent/endpoint/protocols/openai/responses
