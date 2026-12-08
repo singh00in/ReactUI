@@ -1,0 +1,47 @@
+<policies>
+    <inbound>
+        <base />
+        <!-- 1. Validate the Entra ID token from the FastAPI Container App(You can get it EntraID-TenanatId) -->
+        <validate-azure-ad-token tenant-id="7fbd3213-ea13-47f1-9468-4170d933063f" header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="APIM token check failed">
+        <!--ContainerApp_Identity_ApplicationID-->
+        <!--Azure Portal-EntraID-EnterpriseApplication Search by Container Apps Name -->
+            <client-application-ids>
+                <application-id>0f8659b9-ac9e-4b10-b452-eb22de0db5fa</application-id>
+            </client-application-ids>
+            <!--zure Portal-EntraID Application Regestration-->
+            <audiences>
+                <audience>522a0de2-e5b8-450f-a253-1282ce28b062</audience>
+            </audiences>
+        </validate-azure-ad-token>
+        <!-- 2. Route to the agent backend -->
+        <set-backend-service backend-id="agentend_backend" />
+        <rewrite-uri template="/" copy-unmatched-params="true" />
+        <set-query-parameter name="api-version" exists-action="override">
+            <value>v1</value>
+        </set-query-parameter>
+        <!-- 3. Call Foundry with APIM's managed identity -->
+        <authentication-managed-identity resource="https://ai.azure.com" output-token-variable-name="foundry-msi-token" />
+        <set-header name="Authorization" exists-action="override">
+            <value>@("Bearer " + (string)context.Variables["foundry-msi-token"])</value>
+        </set-header>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+        <!-- TEMPORARY: remove after troubleshooting -->
+        <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+        </set-header>
+        <set-body>@(new JObject(
+            new JProperty("source", context.LastError.Source),
+            new JProperty("reason", context.LastError.Reason),
+            new JProperty("section", context.LastError.Section),
+            new JProperty("message", context.LastError.Message)
+        ).ToString())</set-body>
+    </on-error>
+</policies>

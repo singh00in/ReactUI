@@ -1,5 +1,6 @@
 ""
-
+------Command for running the toolbox_test------------
+py test_toolbox.py
 
 az account set --subscription "dc623f16-845b-4197-98f1-c31c5d01893b"
 az cognitiveservices account list-deleted --output table
@@ -153,3 +154,17 @@ envirionment
 https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api
 https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/RedAgent/endpoint/protocols/openai/responses
 https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/RedAgent/endpoint/protocols/openai/responses
+
+
+
+--------------Exports Command------------
+az apim api list --resource-group rg-demo-mailsender-dev-eastus2 --service-name apim-demo-mailsender-dev-eastus2 -o json > apis.json
+
+
+az apim backend list --resource-group rg-demo-mailsender-dev-eastus2 --service-name apim-demo-mailsender-dev-eastus2 -o json > backends.json
+
+
+
+az apim nv list --resource-group rg-demo-mailsender-dev-eastus2 --service-name apim-demo-mailsender-dev-eastus2 -o json > named-values.json
+az apim product list --resource-group rg-demo-mailsender-dev-eastus2 --service-name apim-demo-mailsender-dev-eastus2 -o json > products.json
+az apim api export --resource-group rg-demo-mailsender-dev-eastus2 --service-name apim-demo-mailsender-dev-eastus2 --api-id <api-id> --export-format OpenApiJson --file-path .

@@ -1,0 +1,52 @@
+Resurce_GroupName : rg-demo-mailsender-dev-eastus2
+
+
+-------------------------------Foundry Information----------------------
+Region East US2
+Model : gpt4.1 and text-embedding3-small
+Foundry_Resource: aif-reso11-demo-mailsender-dev-eastus2
+Foundry_Project : aif-proj11-demo-mailsender-dev-eastus2 (aif-reso11-demo-mailsender-dev-eastus2/aif-proj11-demo-mailsender-dev-eastus2)
+AgentName : GreenAgent 
+AgentEndpoint : https://aif-reso11-demo-mailsender-dev-eastus2.services.ai.azure.com/api/projects/aif-proj11-demo-mailsender-dev-eastus2/agents/GreenAgent/endpoint/protocols/openai/responses
+
+--------------------Foundry permission -----------------
+System Assigned manged Identity =ON 
+-----Serach Services 
+      Role : Cognative User
+----APIM 
+    Managed Identity , Role : Foundty User , Foundry Agent Consumer 
+---Container Apps : Manged Identity Role : Foundry user
+
+________________Azure AI search (Foundry IQ)------------
+Azure AI Serach Name : srch-demo-mailsender-dev-eastus2
+Index:rag_test
+Indexer: rag_test_indexer
+Plan : Free
+--------------Permission------------
+System Assigned manged Identity: ON 
+---Yashpal ---
+Role : Owner ,Foundry user ,Search Index Data reader ,User access adminstrator 
+----Foundry Resources -------
+Role : Foundry User ,Search Index data reader , Serach Index data contributer ,Serach Service Contributer
+
+permissionFilterOption": "disabled"---> Serach servicve --> Index-->rag_test--> Edit JSON replace it "Enabled" to disabled and save otherwise you can see result in Saerch Explorer  
+
+Region East US
+-------------------Storage Account----------
+Name : stdemo1deveastus2
+Type : BLOB
+---------Permission--------
+Serach Services
+Manged Identity : Role assignment : Storage BLOB Data Reader 
+note : no other permissions 
+
+--------------APIM ------------------
+Name : apim-demo-mailsender-dev-eastus2
+Gateway URL: https://apim-demo-mailsender-dev-eastus2.azure-api.net
+Developer Portal : https://apim-demo-mailsender-dev-eastus2.developer.azure-api.net
+System Assigned Managed IDentity : On 
+
+--------------------------Container Apps -----------
+manged Identity=on
+Envirionment Variable --> APIM Base URL 
+In networking --> Ingress--> Target port 8000
